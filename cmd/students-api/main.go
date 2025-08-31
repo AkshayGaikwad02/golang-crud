@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/akshaygaikwad/students-api/internal/config"
+	"github.com/akshaygaikwad/students-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -25,10 +26,7 @@ func main() {
 	// 	w.Write([]byte("OK"))
 	// })
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		w.Write([]byte("Welcome to Students API"))
-	})
+	router.HandleFunc("POST /api/students", student.New())
 
 	//setup server
 	server := &http.Server{
