@@ -28,3 +28,4 @@ Thumbs.db
 
 # Storage files for Sqlite databases
 Storage
+/config
