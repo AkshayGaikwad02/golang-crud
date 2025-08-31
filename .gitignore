@@ -25,3 +25,6 @@ Thumbs.db
 
 # Environment files
 .env
+
+# Storage files for Sqlite databases
+Storage
