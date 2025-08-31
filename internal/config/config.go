@@ -14,7 +14,7 @@ type Config struct {
 }
 
 type HttpServer struct {
-	Addr string
+	Addr string `yaml:"address" env-required:"true" env:"HTTP_SERVER_ADDR" env-default:":8082"`
 }
 
 func MustLoad() *Config {
