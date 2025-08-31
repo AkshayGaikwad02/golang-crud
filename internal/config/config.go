@@ -1,0 +1,36 @@
+package config
+
+type Config struct {
+	Env string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
+	HttpServer `yaml:"http_server"`
+}
+
+type HttpServer strut{
+Addr string
+}
+
+func MustLoad() *Config {
+	var cofigPath string
+
+	configPath = OS.Getenv("CONFIG_PATH")
+	if configPath == ""{
+		flags := flag.String("config", "", "Path to config file")
+		flag.Parse()
+		configPath = *flags
+	}
+
+	if configPath == ""{
+		log.Fatal("config path is not set")
+	}
+
+	if _, err := os.Stat(configPath); os.IsNotExist(err){
+		log.Fatalf("config file does not exist at path: %s", configPath)
+	}
+
+	var cfg Config
+	if err := cleanenv.ReadConfig(configPath, &cfg); err != nil{
+		log.Fatalf("failed to read config file: %v", err)
+	}
+
+	return &cfg
+}
