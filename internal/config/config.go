@@ -1,34 +1,42 @@
 package config
 
+import (
+	"flag"
+	"log"
+	"os"
+
+	"github.com/ilyakaznacheev/cleanenv"
+)
+
 type Config struct {
-	Env string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
+	Env        string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
 	HttpServer `yaml:"http_server"`
 }
 
-type HttpServer strut{
-Addr string
+type HttpServer struct {
+	Addr string
 }
 
 func MustLoad() *Config {
-	var cofigPath string
+	var configPath string
 
-	configPath = OS.Getenv("CONFIG_PATH")
-	if configPath == ""{
+	configPath = os.Getenv("CONFIG_PATH")
+	if configPath == "" {
 		flags := flag.String("config", "", "Path to config file")
 		flag.Parse()
 		configPath = *flags
 	}
 
-	if configPath == ""{
+	if configPath == "" {
 		log.Fatal("config path is not set")
 	}
 
-	if _, err := os.Stat(configPath); os.IsNotExist(err){
+	if _, err := os.Stat(configPath); os.IsNotExist(err) {
 		log.Fatalf("config file does not exist at path: %s", configPath)
 	}
 
 	var cfg Config
-	if err := cleanenv.ReadConfig(configPath, &cfg); err != nil{
+	if err := cleanenv.ReadConfig(configPath, &cfg); err != nil {
 		log.Fatalf("failed to read config file: %v", err)
 	}
 
