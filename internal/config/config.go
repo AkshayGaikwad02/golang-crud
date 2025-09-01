@@ -9,8 +9,9 @@ import (
 )
 
 type Config struct {
-	Env        string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
-	HttpServer `yaml:"http_server"`
+	Env         string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
+	StoragePath string `yaml:"storage_path" env:"STORAGE_PATH" env-required:"true" env-default:"storage/storage.db"`
+	HttpServer  `yaml:"http_server"`
 }
 
 type HttpServer struct {
